@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 320" role="img" aria-labelledby="t d" font-family="Georgia, 'Times New Roman', serif">
+<title id="t">Local music on Spotify charts, drawn as notes on a staff</title>
+<desc id="d">Local share of charted streams, third quarter of 2026: Australasia 5%, USA and Canada 17%, Europe 61%, Latin America 68%, Asia 77%, Middle East and North Africa 85%, Sub-Saharan Africa 93%.</desc>
+<rect width="880" height="320" rx="12" fill="#FBF7EF"/>
+<text x="40" y="44" font-size="21" font-weight="bold" fill="#2B2320">How much of each region’s chart is local music?</text>
+<text x="40" y="68" font-size="15" fill="#5F534C">The higher the note, the more local the chart. Spotify, July–September 2026.</text>
+<line x1="40" x2="840" y1="110" y2="110" stroke="#CDBFAF" stroke-width="1.5"/>
+<line x1="40" x2="840" y1="139" y2="139" stroke="#CDBFAF" stroke-width="1.5"/>
+<line x1="40" x2="840" y1="168" y2="168" stroke="#CDBFAF" stroke-width="1.5"/>
+<line x1="40" x2="840" y1="197" y2="197" stroke="#CDBFAF" stroke-width="1.5"/>
+<line x1="40" x2="840" y1="226" y2="226" stroke="#CDBFAF" stroke-width="1.5"/>
+<line x1="103" x2="103" y1="219.4" y2="171.4" stroke="#5F534C" stroke-width="2.5"/>
+<ellipse cx="92" cy="219.4" rx="13" ry="9.5" transform="rotate(-18 92 219.4)" fill="#5F534C"/>
+<text x="112" y="225.4" font-size="18" font-weight="bold" fill="#5F534C" stroke="#FBF7EF" stroke-width="5" paint-order="stroke">5%</text>
+<text x="92" y="270" font-size="15" text-anchor="middle" fill="#2B2320">Australasia</text>
+<line x1="219" x2="219" y1="204.3" y2="156.3" stroke="#5F534C" stroke-width="2.5"/>
+<ellipse cx="208" cy="204.3" rx="13" ry="9.5" transform="rotate(-18 208 204.3)" fill="#5F534C"/>
+<text x="228" y="210.3" font-size="18" font-weight="bold" fill="#5F534C" stroke="#FBF7EF" stroke-width="5" paint-order="stroke">17%</text>
+<text x="208" y="270" font-size="15" text-anchor="middle" fill="#2B2320">USA &amp; Canada</text>
+<line x1="313" x2="313" y1="147.2" y2="195.2" stroke="#9C2F3F" stroke-width="2.5"/>
+<ellipse cx="324" cy="147.2" rx="13" ry="9.5" transform="rotate(-18 324 147.2)" fill="#9C2F3F"/>
+<text x="344" y="153.2" font-size="18" font-weight="bold" fill="#9C2F3F" stroke="#FBF7EF" stroke-width="5" paint-order="stroke">61%</text>
+<text x="324" y="270" font-size="15" text-anchor="middle" fill="#2B2320">Europe</text>
+<line x1="429" x2="429" y1="137.2" y2="185.2" stroke="#9C2F3F" stroke-width="2.5"/>
+<ellipse cx="440" cy="137.2" rx="13" ry="9.5" transform="rotate(-18 440 137.2)" fill="#9C2F3F"/>
+<text x="460" y="143.2" font-size="18" font-weight="bold" fill="#9C2F3F" stroke="#FBF7EF" stroke-width="5" paint-order="stroke">68%</text>
+<text x="440" y="270" font-size="15" text-anchor="middle" fill="#2B2320">Latin America</text>
+<line x1="545" x2="545" y1="126.0" y2="174.0" stroke="#9C2F3F" stroke-width="2.5"/>
+<ellipse cx="556" cy="126.0" rx="13" ry="9.5" transform="rotate(-18 556 126.0)" fill="#9C2F3F"/>
+<text x="576" y="132.0" font-size="18" font-weight="bold" fill="#9C2F3F" stroke="#FBF7EF" stroke-width="5" paint-order="stroke">77%</text>
+<text x="556" y="270" font-size="15" text-anchor="middle" fill="#2B2320">Asia</text>
+<line x1="661" x2="661" y1="115.0" y2="163.0" stroke="#9C2F3F" stroke-width="2.5"/>
+<ellipse cx="672" cy="115.0" rx="13" ry="9.5" transform="rotate(-18 672 115.0)" fill="#9C2F3F"/>
+<text x="692" y="121.0" font-size="18" font-weight="bold" fill="#9C2F3F" stroke="#FBF7EF" stroke-width="5" paint-order="stroke">85%</text>
+<text x="672" y="270" font-size="15" text-anchor="middle" fill="#2B2320">Middle East &amp;</text>
+<text x="672" y="289" font-size="15" text-anchor="middle" fill="#2B2320">North Africa</text>
+<line x1="777" x2="777" y1="105.4" y2="153.4" stroke="#9C2F3F" stroke-width="2.5"/>
+<ellipse cx="788" cy="105.4" rx="13" ry="9.5" transform="rotate(-18 788 105.4)" fill="#9C2F3F"/>
+<text x="808" y="111.4" font-size="18" font-weight="bold" fill="#9C2F3F" stroke="#FBF7EF" stroke-width="5" paint-order="stroke">93%</text>
+<text x="788" y="270" font-size="15" text-anchor="middle" fill="#2B2320">Sub-Saharan</text>
+<text x="788" y="289" font-size="15" text-anchor="middle" fill="#2B2320">Africa</text>
+</svg>
