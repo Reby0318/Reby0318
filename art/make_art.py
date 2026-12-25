@@ -60,7 +60,7 @@ for i, name in enumerate(REGIONS):
     body += "".join(f'<g class="y{k}">{text(x + 17, f"{end + 6:.1f}", f"{v:.0f}%", 17, c, weight=600)}</g>' for k, v in enumerate(vals) if v is not None) + "</g>"
     body += "".join(text(x + 4, 332 + j * 19, part, 15, SOFT, anchor="middle") for j, part in enumerate(LABELS.get(name, name).split("|")))
 body += text(44, 386, "Local music’s share of each region’s Spotify chart. A note joins in the year its data begins.", 15.5, SOFT)
-save("header.svg", 408, "Rebecca Wu. Local music's share of Spotify charts by region, 2019 to 2026", body, css)
+save("score.svg", 408, "Rebecca Wu. Local music's share of Spotify charts by region, 2019 to 2026", body, css)
 
 # Banner for the page that plays the numbers.
 wave = "".join(f'<rect class="beat" style="animation-delay:{-i * .23:.2f}s" x="{520 + i * 13}" y="28" width="6" height="{50 + 14 * math.sin(i):.0f}" rx="3" fill="{ACCENT}" opacity="{.45 + .02 * i:.2f}"/>' for i in range(24))
@@ -89,10 +89,10 @@ dots = ""
 for i in range(72):
     spot = f'cx="{539 + i % 18 * 17}" cy="{70 + i // 18 * 19}" r="6"'
     dots += f'<circle {spot} fill="#D5D9DE"/>' + (f'<circle class="dot" style="animation-delay:{i * .04:.2f}s" {spot} fill="{ACCENT}"/>' if i < 55 else "")
-project("project-1.svg", "I", ["Is local music taking", "over the charts?"], "Rising in 55 of 72 countries", dots)
-project("project-2.svg", "II", ["Can you spot a lasting hit", "in its first week?"], "Picking lasting hits (0.50 = a coin flip)", bars([("Debut rank", "0.47", False), ("Week 8 rank", "0.70", True)], 1, space=36) + f'<path d="M713 60V130" stroke="{INK}" stroke-width="1.5" stroke-dasharray="4 4"/>')
-project("project-3.svg", "III", ["What should Spotify do", "next to grow?"], "My score for each option", bars([("Superfan plan", 4.5, True), ("New services", 3.05, False), ("Raise prices", 2.83, False), ("More ads", 2.4, False)], 5, space=25))
-project("project-4.svg", "IV", ["Can AI send a complaint", "to the right team?"], "Agreed with the customer", bars([("Word counter", 62, False), ("Smaller AI", 78, False), ("Larger AI", 80, True)], 100, "%"))
+project("result-1.svg", "I", ["Is local music taking", "over the charts?"], "Rising in 55 of 72 countries", dots)
+project("result-2.svg", "II", ["Can you spot a lasting hit", "in its first week?"], "Picking lasting hits (0.50 = a coin flip)", bars([("Debut rank", "0.47", False), ("Week 8 rank", "0.70", True)], 1, space=36) + f'<path d="M713 60V130" stroke="{INK}" stroke-width="1.5" stroke-dasharray="4 4"/>')
+project("result-3.svg", "III", ["What should Spotify do", "next to grow?"], "My score for each option", bars([("Superfan plan", 4.5, True), ("New services", 3.05, False), ("Raise prices", 2.83, False), ("More ads", 2.4, False)], 5, space=25))
+project("result-4.svg", "IV", ["Can AI send a complaint", "to the right team?"], "Agreed with the customer", bars([("Word counter", 62, False), ("Smaller AI", 78, False), ("Larger AI", 80, True)], 100, "%"))
 
 
 def teaser(number, lines, art):

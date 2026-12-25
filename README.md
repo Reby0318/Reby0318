@@ -1,4 +1,4 @@
-<img src="art/header.svg" width="100%" alt="Rebecca Wu, classically trained musician and MBA candidate. Notes on a staff rise from 2019 to 2026 as local music takes a larger share of Spotify charts. In 2026: Australasia 5%, USA and Canada 17%, Europe 61%, Latin America 68%, Asia 77%, Middle East and North Africa 85%, Sub-Saharan Africa 93%." />
+<img src="art/score.svg" width="100%" alt="Rebecca Wu, classically trained musician and MBA candidate. Notes on a staff rise from 2019 to 2026 as local music takes a larger share of Spotify charts. In 2026: Australasia 5%, USA and Canada 17%, Europe 61%, Latin America 68%, Asia 77%, Middle East and North Africa 85%, Sub-Saharan Africa 93%." />
 
 I ask questions about music and business, then test the answers with data. I work at New Mozart School of Music in California as a senior instructor and operations coordinator.
 
@@ -13,7 +13,7 @@ Pick an answer to open it.
 <details><summary>In most countries</summary>
 <br>
 
-<img src="art/project-1.svg" width="100%" alt="1. Is local music taking over the charts? Its share is rising in 55 of 72 countries." />
+<img src="art/result-1.svg" width="100%" alt="1. Is local music taking over the charts? Its share is rising in 55 of 72 countries." />
 
 **Right.** Its share is rising in 55 of the 72 countries I studied.
 
@@ -47,7 +47,7 @@ That works about as well as a coin flip. Try the other one.
 <details><summary>No, wait until week eight</summary>
 <br>
 
-<img src="art/project-2.svg" width="100%" alt="2. Can you spot a lasting hit in its first week? Accuracy score: debut rank 0.47, week 8 rank 0.70, where 0.50 is a coin flip." />
+<img src="art/result-2.svg" width="100%" alt="2. Can you spot a lasting hit in its first week? Accuracy score: debut rank 0.47, week 8 rank 0.70, where 0.50 is a coin flip." />
 
 **Right.** Where a song stands in week eight tells you much more than where it debuts.
 
@@ -67,7 +67,7 @@ Close. On money alone it nearly ties with my choice. Try another.
 <details><summary>Offer a plan for superfans</summary>
 <br>
 
-<img src="art/project-3.svg" width="100%" alt="3. What should Spotify do next to grow? My scores: superfan plan 4.5, new services 3.05, raise prices 2.83, more ads 2.4." />
+<img src="art/result-3.svg" width="100%" alt="3. What should Spotify do next to grow? My scores: superfan plan 4.5, new services 3.05, raise prices 2.83, more ads 2.4." />
 
 **That’s my choice.** On money alone it nearly ties with raising prices. I judged it better for listeners and artists.
 
@@ -101,7 +101,7 @@ Better than that. Try another.
 <details><summary>About 80% of the time</summary>
 <br>
 
-<img src="art/project-4.svg" width="100%" alt="4. Can AI send a complaint to the right team? Agreed with the customer: word counter 62%, smaller AI 78%, larger AI 80%." />
+<img src="art/result-4.svg" width="100%" alt="4. Can AI send a complaint to the right team? Agreed with the customer: word counter 62%, smaller AI 78%, larger AI 80%." />
 
 **Right.** I suggest a person reads the ones where they disagree.
 
