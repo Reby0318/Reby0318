@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hear the charts · Rebecca Wu</title>
+<meta name="description" content="Seven years of Spotify charts in seven regions, played as music.">
+<style>
+:root{--ink:#1F2A37;--soft:#5B6573;--line:#CBD0D6;--paper:#FBFAF7;--accent:#8C2F39}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif}
+main{max-width:900px;margin:auto;padding:40px 20px 60px}
+h1{font:400 clamp(30px,6vw,46px)/1.15 Georgia,serif;margin:0 0 10px}
+p{margin:0 0 14px;max-width:62ch}
+a{color:var(--accent)}
+.top{display:flex;justify-content:space-between;align-items:end;margin-top:26px}
+#when{font:400 34px Georgia,serif;color:var(--accent)}
+#staff{position:relative;height:348px;margin:16px 0;border:1px solid var(--line);border-radius:6px;background:#fff}
+.rule{position:absolute;left:0;right:0;border-top:1px solid var(--line)}
+.rule span{position:absolute;left:8px;top:-20px;font-size:12px;color:var(--soft)}
+.note{position:absolute;width:56px;height:44px;margin:-22px 0 0 -28px;border:0;background:none;color:var(--ink);font:600 14px inherit;cursor:pointer;transition:top .35s ease,opacity .35s}
+.note i{display:block;width:22px;height:16px;margin:0 auto 2px;border-radius:50%;background:currentColor;transform:rotate(-20deg);transition:transform .12s}
+.note.high{color:var(--accent)}
+.note.on i{transform:rotate(-20deg) scale(1.6)}
+.tag{position:absolute;top:288px;width:13%;transform:translateX(-50%);text-align:center;font-size:12px;line-height:1.25;color:var(--soft)}
+.note[hidden]{display:none}
+.controls{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+button.main{background:var(--accent);color:#fff;border:0;border-radius:6px;font:600 17px inherit;padding:12px 22px;min-width:104px;cursor:pointer}
+input[type=range]{flex:1;min-width:200px;height:32px;accent-color:var(--accent)}
+#regions{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin:20px 0 10px}
+#regions button{display:flex;justify-content:space-between;gap:8px;text-align:left;font:inherit;font-size:15px;color:inherit;background:#fff;border:1px solid var(--line);border-radius:6px;padding:11px 12px;cursor:pointer}
+#regions button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#story{min-height:3em;font-family:Georgia,serif;font-size:19px}
+small{color:var(--soft);font-size:14.5px;display:block;max-width:70ch}
+@media(prefers-reduced-motion:reduce){.note,.note i{transition:none}}
+</style>
+<main>
+<h1>Hear the charts</h1>
+<p>Each note is a region. The more of its Spotify chart is local music, the higher the note sits and sounds.</p>
+<div class="top"><span id="when"></span></div>
+<div id="staff" role="group" aria-label="Regions as notes"></div>
+<div class="controls"><button class="main" id="play">Play</button><input type="range" id="time" min="0" aria-label="Quarter"></div>
+<div id="regions" role="group" aria-label="Choose one region to hear alone"></div>
+<p id="story" aria-live="polite"></p>
+<small>Data: Spotify daily charts, 2019 to 2026, from my project <a href="https://github.com/Reby0318/global-repertoire-shift">Global Repertoire Shift</a>. Three quarters are missing (early 2020 and mid-2021). The Middle East and North Africa begins in late 2021, and Sub-Saharan Africa in 2023, when enough countries had data.</small>
+<p style="margin-top:22px"><a href="https://github.com/Reby0318">Back to my profile</a></p>
+</main>
+<script src="data.js"></script>
+<script>
+const $ = id => document.getElementById(id), { quarters, regions } = DATA, last = quarters.length - 1;
+const SCALE = [0, 2, 4, 7, 9];                       // a five-note scale, so any mix sounds pleasant
+let now = last, solo = null, timer = null, audio = null;
+
+const pretty = q => ["Jan–Mar", "Apr–Jun", "Jul–Sep", "Oct–Dec"][q[5] - 1] + " " + q.slice(0, 4);
+function pitch(share) {                              // 0–100% becomes three octaves of the scale
+  const step = Math.round(share / 100 * 14);
+  return 196 * 2 ** (Math.floor(step / 5) + SCALE[step % 5] / 12);
+}
+function sound(share, delay = 0) {
+  audio ??= new (window.AudioContext || window.webkitAudioContext)();
+  audio.resume();
+  const at = audio.currentTime + delay, tone = audio.createOscillator(), loud = audio.createGain();
+  tone.type = "triangle"; tone.frequency.value = pitch(share);
+  loud.gain.setValueAtTime(0, at); loud.gain.linearRampToValueAtTime(.16, at + .015); loud.gain.exponentialRampToValueAtTime(.001, at + .8);
+  tone.connect(loud).connect(audio.destination); tone.start(at); tone.stop(at + .85);
+}
+function flash(r, delay = 0) {
+  setTimeout(() => { r.note.classList.add("on"); setTimeout(() => r.note.classList.remove("on"), 160); }, delay * 1000);
+}
+
+for (const line of [0, 25, 50, 75, 100]) $("staff").insertAdjacentHTML("beforeend", `<div class="rule" style="top:${270 - line * 2.3}px"><span>${line}%</span></div>`);
+const SHORT = ["Aus & NZ", "US & Canada", "Europe", "Latin America", "Asia", "Mid. East, N. Africa", "Sub-Sah. Africa"];
+regions.forEach((r, i) => {
+  r.note = document.createElement("button"); r.note.className = "note"; r.note.style.left = 13 + i * 13.2 + "%";
+  r.note.innerHTML = "<i></i><b></b>"; r.pick = document.createElement("button"); r.pick.innerHTML = `<span>${r.name.replace("&", "&amp;")}</span><b></b>`;
+  r.note.onclick = r.pick.onclick = () => choose(r);
+  const tag = document.createElement("div"); tag.className = "tag"; tag.textContent = SHORT[i]; tag.style.left = r.note.style.left;
+  $("staff").append(tag, r.note); $("regions").append(r.pick);
+});
+
+function draw() {
+  $("when").textContent = pretty(quarters[now]); $("time").value = now; $("time").setAttribute("aria-valuetext", pretty(quarters[now]));
+  for (const r of regions) {
+    const v = r.share[now], label = v == null ? "no data yet" : Math.round(v) + "%";
+    r.note.hidden = v == null; r.note.style.top = 270 - (v ?? 0) * 2.3 + "px"; r.note.style.opacity = !solo || solo === r ? 1 : .18;
+    r.note.classList.toggle("high", v > 50); r.note.lastChild.textContent = r.pick.lastChild.textContent = label;
+    r.note.setAttribute("aria-label", `${r.name}, ${label}`); r.pick.setAttribute("aria-pressed", solo === r);
+  }
+  const first = solo?.share.findIndex(v => v != null);
+  $("story").textContent = solo ? `${solo.name}: ${Math.round(solo.share[first])}% local in ${pretty(quarters[first])}, ${Math.round(solo.share[last])}% in ${pretty(quarters[last])}.` : "Pick a region to hear it alone.";
+}
+function ring() {
+  const heard = (solo ? [solo] : regions).filter(r => r.share[now] != null);
+  heard.forEach((r, i) => { sound(r.share[now], i * .09); flash(r, i * .09); });
+}
+function choose(r) { solo = solo === r ? null : r; draw(); if (!timer) ring(); }
+function stop() { clearInterval(timer); timer = null; $("play").textContent = "Play"; }
+$("play").onclick = () => {
+  if (timer) return stop();
+  if (now === last) now = 0;
+  $("play").textContent = "Pause"; draw(); ring();
+  timer = setInterval(() => { if (now === last) return stop(); now++; draw(); ring(); }, 750);
+};
+$("time").max = last;
+$("time").oninput = e => { stop(); now = +e.target.value; draw(); ring(); };
+draw();
+</script>
+</html>
