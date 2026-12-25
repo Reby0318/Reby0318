@@ -26,6 +26,12 @@ Four projects, each built around one question.
 **Often, but not always.** It agreed with the customer 80% of the time. I suggest a person reads the ones where they disagree.<br>
 [See it on my portfolio](https://reby0318.github.io/)
 
+## Practice streak
+
+How many days in a row I've worked on my projects here.
+
+<img src="https://streak-stats.demolab.com?user=Reby0318&amp;hide_border=true&amp;background=FBF7EF&amp;ring=9C2F3F&amp;fire=9C2F3F&amp;currStreakNum=2B2320&amp;sideNums=2B2320&amp;currStreakLabel=9C2F3F&amp;sideLabels=2B2320&amp;dates=5F534C&amp;stroke=CDBFAF&amp;timezone=America/Los_Angeles" alt="My GitHub contributions: total, current streak and longest streak" />
+
 ## Say hello
 
 [Portfolio](https://reby0318.github.io/) · [LinkedIn](https://www.linkedin.com/in/tingyun-wu/)
